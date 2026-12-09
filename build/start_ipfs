@@ -27,6 +27,12 @@ else
     echo >$repo/migrate3
 fi
 
+# No daemon runs yet, so api and gateway are left over from the last run. A
+# power cut can leave them empty, and then every `ipfs config` below failed with
+# 'failed to parse multiaddr "": empty multiaddr' and IPFS restarted forever.
+# The daemon writes them again when it starts. (test/power-cut-test.sh)
+rm -f "$repo/api" "$repo/gateway"
+
 ipfs config Routing.Type "${ROUTING}"
 ipfs config --json Discovery.MDNS.Enabled false
 ipfs config --json Swarm.DisableNatPortMap true
