@@ -1,7 +1,7 @@
 {
   "name": "ipfs.dnp.dappnode.eth",
-  "version": "10.0.7",
-  "upstream": "v0.17.0",
+  "version": "10.0.8",
+  "upstream": "v0.19.1",
   "description": "AVADO package responsible for providing IPFS connectivity",
   "avatar": "/ipfs/Qma99egVdY8uHfiH7A9mSbBMHhVQijmrM8oH67KVCxxDke",
   "type": "dncore",
